@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ task.title }}</h1>
+<p>{{ task.description|linebreaks }}</p>
+<p><strong>Completed:</strong> {{ task.completed }}</p>
+<p><strong>Created:</strong> {{ task.created_at }}</p>
+
+<a class="btn btn-primary" href="{% url 'tasks:task-update' task.pk %}">Edit</a>
+<a class="btn btn-danger" href="{% url 'tasks:task-delete' task.pk %}">Delete</a>
+<a class="btn btn-secondary" href="{% url 'tasks:task-list' %}">Back</a>
+{% endblock %}
